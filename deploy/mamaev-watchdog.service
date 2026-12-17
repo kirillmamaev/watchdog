@@ -1,0 +1,14 @@
+[Unit]
+Description=Watchdog Telegram photo bot
+
+[Service]
+EnvironmentFile=%h/.config/mamaev-watchdog/watchdog.env
+ExecStart=%h/mamaev-watchdog/.venv/bin/python -m mamaev_watchdog
+Restart=on-failure
+RestartSec=10
+# Exit code 2 means a settings problem. Restarting can't fix it, so stop
+# instead of looping. Fix the settings file, then restart the service.
+RestartPreventExitStatus=2
+
+[Install]
+WantedBy=default.target
